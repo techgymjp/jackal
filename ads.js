@@ -15,7 +15,7 @@ window.Ads = (() => {
       production: {
         interstitial: 'ca-app-pub-6411535997477460/9150482656',
         rewarded: 'ca-app-pub-6411535997477460/9556928335',
-        banner: 'ca-app-pub-6411535997477460/1710976336',
+        banner: 'ca-app-pub-6411535997477460/2665613124',
       },
     },
     ios: {

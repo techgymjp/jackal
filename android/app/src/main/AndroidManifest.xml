@@ -33,6 +33,10 @@
         </provider>
     </application>
 
+    <!-- 画面は横向きに固定しているが、横画面に対応した端末だけに配信を絞らないよう「必須ではない」と明示する -->
+    <uses-feature android:name="android.hardware.screen.landscape" android:required="false" />
+    <uses-feature android:name="android.hardware.screen.portrait" android:required="false" />
+
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
