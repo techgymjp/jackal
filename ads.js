@@ -13,7 +13,7 @@ window.Ads = (() => {
       },
       // 本番の広告ユニット(AdMob の Android アプリ「ジャッカル」)
       production: {
-        interstitial: 'ca-app-pub-6411535997477460/9150482656',
+        interstitial: 'ca-app-pub-6411535997477460/9611450373',
         rewarded: 'ca-app-pub-6411535997477460/9556928335',
         banner: 'ca-app-pub-6411535997477460/2665613124',
       },
