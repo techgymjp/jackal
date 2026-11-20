@@ -194,11 +194,13 @@ base64 -i AuthKey_XXXXXXXXXX.p8 | tr -d '\n' | pbcopy
 
 ### 7-4. 自動アップロード（設定済み）
 
-**Secrets は登録済みで、自動アップロードのワークフロー（`.github/workflows/ios-release.yml`）も入っています。** 中身は techgymjp/center-fly と同じです。
+**Secrets は登録済みで、自動アップロードのワークフロー（`.github/workflows/ios-release.yml`）も入っています。**
 
 - 既定ブランチに push するたびに、本番広告の設定でビルドし、App Store Connect（TestFlight）にアップロードします
 - ビルド番号は「Actions の実行回数 + 100」（101、102…）。Mac から手作業でアップロードする番号（1、2、3…）と重なりません
-- Version は `package.json` の version（いまは 1.0.0）。上げるときは `package.json` を変えます
+- Version は `package.json` の version（いまは 1.0.1）。上げるときは `package.json` を変えます。公開済みの Version と同じ番号ではアップロードできないので、アップデートのたびに上げます
+- 署名は、登録済みの配布用証明書（Secret の .p12）だけで行います。App Store 用のプロファイル（`jp.techgym.jackal App Store (GitHub Actions)`）は、`.github/scripts/asc-appstore-profile.mjs` が API キーで毎回作り直します。Xcode の自動署名は使いません（GitHub の Mac で実行のたびに開発用証明書が作られ、上限に達すると「maximum number of certificates」で失敗するため）
+- 配布用証明書を作り直したときは、Secret の `IOS_DIST_CERT_P12_BASE64` と `IOS_DIST_CERT_PASSWORD` も登録し直します
 - 手動で動かすときは、Actions の「iOS release (TestFlight)」→「Run workflow」
 - 審査への提出は、これまでどおり App Store Connect で行います（TestFlight に届いたビルドを 5 章で選ぶ）
 - 前提：App Store Connect に「ジャッカル」（Bundle ID `jp.techgym.jackal`）のアプリを作ってあること

@@ -17,6 +17,7 @@ on:
       - 'package-lock.json'
       - 'capacitor.config.json'
       - '.github/workflows/ios-release.yml'
+      - '.github/scripts/**'
   workflow_dispatch:
 
 # アップロードは途中で取り消さない(同じビルド番号の二重アップロードや中途半端な状態を避ける)
@@ -87,6 +88,8 @@ jobs:
           security set-key-partition-list -S apple-tool:,apple: -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN" > /dev/null
           security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
           rm "$RUNNER_TEMP/dist.p12"
+          # 署名用プロファイルを作るときに、App Store Connect の証明書と突き合わせる
+          security find-certificate -a -p "$KEYCHAIN" > "$RUNNER_TEMP/dist-cert.pem"
 
       - name: Write the App Store Connect API key
         if: env.HAS_SECRETS == 'true'
@@ -107,37 +110,42 @@ jobs:
             exit 1
           fi
           echo "ASC_KEY_PATH=$KEY" >> "$GITHUB_ENV"
+          # アップロード(altool)は ~/.appstoreconnect/private_keys から鍵を探す
+          mkdir -p ~/.appstoreconnect/private_keys
+          cp "$KEY" ~/.appstoreconnect/private_keys/
 
-      # 署名は自動(Xcode の設定どおり Team GNM3VTX9YG)。プロファイルは API キーで自動作成する
-      - name: Archive
+      # 登録済みの配布用証明書だけで署名する。App Store 用プロファイルは API で作り、アプリのターゲットを手動署名にする
+      # (自動署名は実行のたびに開発用証明書を作り、上限に達すると「maximum number of certificates」で失敗する)
+      - name: Create the App Store provisioning profile
         if: env.HAS_SECRETS == 'true'
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: node .github/scripts/asc-appstore-profile.mjs "$RUNNER_TEMP/dist-cert.pem"
+
+      - name: Archive
+        if: env.HAS_SECRETS == 'true'
         run: |
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
             -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/App.xcarchive" \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$ASC_KEY_PATH" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
             MARKETING_VERSION="$VERSION_NAME" CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
             archive | tail -60
 
-      # destination=upload で、書き出しと同時に App Store Connect にアップロードする
-      - name: Upload to App Store Connect
+      - name: Export the IPA
         if: env.HAS_SECRETS == 'true'
-        env:
-          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
-          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
         run: |
-          cat > "$RUNNER_TEMP/ExportOptions.plist" <<'PLIST'
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
           <plist version="1.0">
           <dict>
             <key>method</key><string>app-store-connect</string>
-            <key>destination</key><string>upload</string>
+            <key>destination</key><string>export</string>
             <key>teamID</key><string>GNM3VTX9YG</string>
-            <key>signingStyle</key><string>automatic</string>
+            <key>signingStyle</key><string>manual</string>
+            <key>signingCertificate</key><string>$SIGN_SHA1</string>
+            <key>provisioningProfiles</key>
+            <dict><key>$BUNDLE_ID</key><string>$PROFILE_NAME</string></dict>
             <key>uploadSymbols</key><true/>
             <key>manageAppVersionAndBuildNumber</key><false/>
           </dict>
@@ -145,13 +153,21 @@ jobs:
           PLIST
           xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" \
             -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export" \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$ASC_KEY_PATH" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
             | tail -60
+          ls "$RUNNER_TEMP"/export/*.ipa
+
+      - name: Upload to App Store Connect
+        if: env.HAS_SECRETS == 'true'
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          xcrun altool --upload-app --type ios --file "$(ls "$RUNNER_TEMP"/export/*.ipa | head -1)" \
+            --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
           echo "::notice::v$VERSION_NAME (build $BUILD_NUMBER) を App Store Connect にアップロードしました。10〜30 分で TestFlight に表示されます"
 
       - name: Clean up
         if: always() && env.HAS_SECRETS == 'true'
         run: |
           security delete-keychain "$RUNNER_TEMP/build.keychain-db" 2>/dev/null || true
-          rm -rf "$RUNNER_TEMP/keys"
+          rm -rf "$RUNNER_TEMP/keys" ~/.appstoreconnect/private_keys
