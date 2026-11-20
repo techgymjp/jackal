@@ -27,7 +27,7 @@ window.Ads = (() => {
       // 本番の広告ユニット(AdMob の iOS アプリ「ジャッカル」)
       production: {
         interstitial: 'ca-app-pub-6411535997477460/7849942457',
-        rewarded: 'ca-app-pub-6411535997477460/7249935981',
+        rewarded: 'ca-app-pub-6411535997477460/3910697448',
         banner: 'ca-app-pub-6411535997477460/2789187466',
       },
     },
