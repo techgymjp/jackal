@@ -1476,8 +1476,8 @@
   I18N.apply();
   let storeEl = null; // Web 版だけの要素(アプリ用のビルドでは入らない)
   // web-only:start
-  // Web 版のタイトル画面には Google Play へのリンクを出す。アプリ用のビルド(npm run build:app)ではこの範囲ごと取り除く
-  storeEl = $id('storeLink');
+  // Web 版のタイトル画面には App Store・Google Play へのリンクを出す。アプリ用のビルド(npm run build:app)ではこの範囲ごと取り除く
+  storeEl = $id('storeLinks');
   for (const ev of ['pointerdown', 'pointerup']) storeEl.addEventListener(ev, (e) => e.stopPropagation());
   // web-only:end
   function updateLangVisibility() {

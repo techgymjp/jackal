@@ -26,9 +26,14 @@
       <button class="langBtn" type="button" data-lang="en">English</button>
     </div>
     <!-- web-only -->
-    <a id="storeLink" hidden href="https://play.google.com/store/apps/details?id=jp.techgym.jackal" target="_blank" rel="noopener">
-      <span class="gp">▶</span><span><small data-i18n="store.get">ANDROID アプリ</small><b data-i18n="store.name">Google Play で入手</b></span>
-    </a>
+    <div id="storeLinks" hidden>
+      <a class="storeBtn" href="https://apps.apple.com/jp/app/id6827729123" target="_blank" rel="noopener">
+        <span class="ic as"></span><span><small data-i18n="store.ios.get">iPhone アプリ</small><b data-i18n="store.ios.name">App Store で入手</b></span>
+      </a>
+      <a class="storeBtn" href="https://play.google.com/store/apps/details?id=jp.techgym.jackal" target="_blank" rel="noopener">
+        <span class="ic gp">▶</span><span><small data-i18n="store.get">Android アプリ</small><b data-i18n="store.name">Google Play で入手</b></span>
+      </a>
+    </div>
     <!-- /web-only -->
     <div id="legal" hidden>
       <span id="buildInfo"></span>

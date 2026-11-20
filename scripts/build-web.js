@@ -1,6 +1,6 @@
 // Web ファイルを www/ にコピーする
 //   npm run build     … Web 版(公開サイト)用。そのままコピーする
-//   npm run build:app … Android / iOS アプリ用(APP_BUILD=1)。Web 版だけの部分(Google Play へのリンクなど)を取り除く
+//   npm run build:app … Android / iOS アプリ用(APP_BUILD=1)。Web 版だけの部分(App Store・Google Play へのリンクなど)を取り除く
 // Web 版だけの部分は目印で囲む: HTML は <!-- web-only --> … <!-- /web-only -->、
 // JS は // web-only:start … // web-only:end、CSS は /* web-only:start */ … /* web-only:end */
 // (アプリの中に「他のストアへのリンク」や「アプリでだけ隠す処理」を残すと、App Store の審査で
@@ -28,7 +28,7 @@ if (APP) {
     '.css': /[ \t]*\/\* web-only:start \*\/[\s\S]*?\/\* web-only:end \*\/[ \t]*\n?/g,
   };
   // 取り除き忘れがあればビルドを止める
-  const banned = [/play\.google\.com/i, /Google Play/i, /storeLink/, /web-only/];
+  const banned = [/play\.google\.com/i, /Google Play/i, /apps\.apple\.com/i, /storeLink/, /web-only/];
   const problems = [];
   for (const name of fs.readdirSync(out)) {
     const file = path.join(out, name), re = strip[path.extname(name)];

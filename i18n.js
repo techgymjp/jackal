@@ -11,6 +11,7 @@ window.I18N = (() => {
       'legal.adSettings': '広告の設定',
       // web-only:start
       'store.get': 'Android アプリ', 'store.name': 'Google Play で入手',
+      'store.ios.get': 'iPhone アプリ', 'store.ios.name': 'App Store で入手',
       // web-only:end
       'url.privacy': 'https://techgym.jp/privacy-policy/',
 
@@ -102,6 +103,7 @@ window.I18N = (() => {
       'legal.adSettings': 'Ad settings',
       // web-only:start
       'store.get': 'GET IT ON', 'store.name': 'Google Play',
+      'store.ios.get': 'Download on the', 'store.ios.name': 'App Store',
       // web-only:end
       'url.privacy': 'https://techgym.jp/privacy-policy-en/',
 
