@@ -1,6 +1,6 @@
 {
   "name": "jackal",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "private": true,
   "description": "ジャッカル タックルで倒して、こぼれ球を奪い取るラグビーの3Dゲーム(Web / Android / iOS)",
   "scripts": {

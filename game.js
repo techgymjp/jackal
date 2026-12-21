@@ -931,15 +931,21 @@
     ctx.fillStyle = '#ffffff';
     ctx.textAlign = 'left';
     ctx.font = 'bold 22px sans-serif';
-    ctx.fillText(t('hud.play', { n: Math.min(state.index + 1, TOTAL), t: TOTAL }), 24, 40);
-    ctx.font = 'bold 16px sans-serif';
+    ctx.fillText(t('hud.play', { n: Math.min(state.index + 1, TOTAL), t: TOTAL }), 24, 40, 246);
+    // タックル・ジャッカル・連続の3つが枠(幅 246)に収まるよう、長い言語では文字を小さくする
+    const counts = [['hud.tackles', state.tackles, '#9fe8ff'], ['hud.jackals', state.jackals, '#ffe14d'], ['hud.streak', state.streak, '#ff8a65']]
+      .map(([key, n, col]) => [t(key, { n }), col]);
+    let fs = 16;
+    const rowW = () => counts.reduce((w, [label], i) => w + (i < 2 ? Math.max(70, ctx.measureText(label).width + 12) : ctx.measureText(label).width), 0);
+    ctx.font = `bold ${fs}px sans-serif`;
+    while (fs > 10 && rowW() > 246) { fs--; ctx.font = `bold ${fs}px sans-serif`; }
     let hx = 24;
-    for (const [key, n, col] of [['hud.tackles', state.tackles, '#9fe8ff'], ['hud.jackals', state.jackals, '#ffe14d'], ['hud.streak', state.streak, '#ff8a65']]) {
-      const label = t(key, { n });
+    for (const [label, col] of counts) {
       ctx.fillStyle = col;
       ctx.fillText(label, hx, 64);
       hx += Math.max(70, ctx.measureText(label).width + 12);
     }
+    ctx.font = 'bold 16px sans-serif';
     ctx.fillStyle = '#ffffff';
     ctx.fillText(`SCORE ${state.score}`, 24, 86);
 
@@ -1038,7 +1044,7 @@
         ctx.fillText(l2, b.x, b.y + 13 * fk, b.r * 1.6);
       } else {
         ctx.font = `bold ${Math.round(15 * fk)}px sans-serif`;
-        ctx.fillText(l1, b.x, b.y + 4 * fk);
+        ctx.fillText(l1, b.x, b.y + 4 * fk, b.r * 1.6);
       }
       if (!isTouch) { ctx.font = '10px sans-serif'; ctx.fillText(b.key, b.x, b.y + 27); }
     }
@@ -1059,9 +1065,9 @@
       ctx.font = `900 ${p.size}px sans-serif`;
       ctx.lineWidth = 6;
       ctx.strokeStyle = 'rgba(0,0,0,0.7)';
-      ctx.strokeText(p.text, 0, 0);
+      ctx.strokeText(p.text, 0, 0, W - 60);
       ctx.fillStyle = p.color;
-      ctx.fillText(p.text, 0, 0);
+      ctx.fillText(p.text, 0, 0, W - 60);
       ctx.restore();
       line++;
     }
@@ -1074,13 +1080,13 @@
     const text = t(m.key);
     ctx.save();
     ctx.font = 'bold 20px sans-serif';
-    const w = ctx.measureText(text).width + 36;
+    const w = Math.min(W - 40, ctx.measureText(text).width + 36);
     ctx.fillStyle = m.key === 'msg.loose' ? 'rgba(160,60,0,0.75)' : 'rgba(0,0,0,0.55)';
     const my = isTouch ? 158 : 104; // スマホは上のボタンが大きいので少し下げる
     ctx.fillRect(W / 2 - w / 2, my, w, 36);
     ctx.fillStyle = blink ? '#ffe14d' : '#ffffff';
     ctx.textAlign = 'center';
-    ctx.fillText(text, W / 2, my + 25);
+    ctx.fillText(text, W / 2, my + 25, w - 24);
     ctx.restore();
   }
 
@@ -1114,9 +1120,9 @@
     ctx.textAlign = 'center';
     ctx.lineWidth = 5;
     ctx.strokeStyle = 'rgba(0,0,0,0.7)';
-    ctx.strokeText(text, W / 2, y);
+    ctx.strokeText(text, W / 2, y, W - 40);
     ctx.fillStyle = color;
-    ctx.fillText(text, W / 2, y);
+    ctx.fillText(text, W / 2, y, W - 40);
   }
 
   function drawTitle() {
@@ -1154,7 +1160,7 @@
     ctx.font = '16px sans-serif';
     ctx.fillStyle = '#e6e6e6';
     ctx.textAlign = 'center';
-    ctx.fillText(t('over.line1', { s: state.score, k: state.tackles, t: TOTAL, m: state.bestStreak, nav: navLabel() }), W / 2, 220);
+    ctx.fillText(t('over.line1', { s: state.score, k: state.tackles, t: TOTAL, m: state.bestStreak, nav: navLabel() }), W / 2, 220, W - 40);
     if (state.newRecord) centerText(t('over.new'), 256, 20, '#ff8a65');
     else if (state.best) centerText(t('over.best', { c: state.best.jackals, s: state.best.score }), 256, 17, '#9fe8ff');
   }
@@ -1202,7 +1208,7 @@
     g.fillStyle = '#3a8a36'; g.fillRect(0, 560, 1200, 70);
     g.textAlign = 'center'; g.textBaseline = 'middle';
     const font = (w, sz) => `${w} ${sz}px "Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif`;
-    g.fillStyle = '#9fd8ff'; g.font = font(800, 36); g.fillText(t('card.head', { nav: navLabel() }), 600, 70);
+    g.fillStyle = '#9fd8ff'; g.font = font(800, 36); g.fillText(t('card.head', { nav: navLabel() }), 600, 70, 1100);
     const gold = g.createLinearGradient(0, 120, 0, 280);
     gold.addColorStop(0, '#fff6c4'); gold.addColorStop(0.5, '#ffd000'); gold.addColorStop(1, '#ff8a00');
     g.fillStyle = gold; g.font = font(900, 120); g.fillText(t('card.jackals', { c: state.jackals, t: TOTAL }), 600, 200, 1100);
@@ -1210,7 +1216,7 @@
     g.fillStyle = '#ff9d3c'; g.font = font(900, 52); g.fillText(t('card.rank', { r: rank }), 600, 330, 1100);
     g.fillStyle = '#ffffff'; g.font = font(800, 40);
     g.fillText(t('card.line1', { s: state.score, k: state.tackles, t: TOTAL, m: state.bestStreak }), 600, 430, 1100);
-    g.fillStyle = '#eef6e8'; g.font = font(700, 28); g.fillText(t('card.tags'), 600, 595);
+    g.fillStyle = '#eef6e8'; g.font = font(700, 28); g.fillText(t('card.tags'), 600, 595, 1100);
     return new Promise((res) => c.toBlob(res, 'image/png'));
   }
 
@@ -1470,7 +1476,7 @@
 
   // タイトル画面の言語切り替え
   const langEl = document.getElementById('langSel');
-  document.querySelectorAll('[data-lang]').forEach((el) => el.addEventListener('click', () => I18N.setLang(el.dataset.lang)));
+  document.getElementById('langPick').addEventListener('change', (e) => { I18N.setLang(e.target.value); e.target.blur(); });
   for (const ev of ['pointerdown', 'pointerup']) langEl.addEventListener(ev, (e) => e.stopPropagation());
   I18N.onChange(() => { if (!shareEl.hidden) prepareShare(); });
   I18N.apply();

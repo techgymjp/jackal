@@ -9,6 +9,7 @@ on:
       - '*.js'
       - '*.css'
       - 'vendor/**'
+      - 'lang/**'
       - 'ios/**'
       - 'scripts/**'
       - 'package.json'

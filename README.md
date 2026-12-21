@@ -64,8 +64,9 @@ GitHub Pages などの静的ホスティングにそのまま置けます。
 
 ## 言語
 
-日本語と英語に対応しています。端末の言語が日本語なら日本語、それ以外は英語で表示し、タイトル画面左下のボタンで切り替えられます。
-文言は `i18n.js` にまとめています。
+15 言語に対応しています(日本語・英語・スペイン語・ポルトガル語・ドイツ語・フランス語・イタリア語・韓国語・繁体字中国語・インドネシア語・ロシア語・ベトナム語・トルコ語・タイ語・アラビア語)。
+端末の言語に合う言語で表示し(合うものがなければ英語)、タイトル画面左下のメニューで切り替えられます。アラビア語は右から左に表示します。
+文言は `lang/<言語>.js` に言語ごとに分けています。言語の選び方と切り替えは `i18n.js` です。
 
 ## Android アプリ
 
@@ -104,7 +105,7 @@ AdMob のアプリ ID は `android/app/src/main/res/values/strings.xml` の `adm
 Android 版と同じ Capacitor のプロジェクトに `ios/` を足して作っています。構成は techgymjp/jet-fighter(JET STRIKE)と同じです。
 
 - Bundle ID: `jp.techgym.jackal`(Android と同じ)、iPhone 専用・横画面固定・全画面・プレイ中は画面を消さない
-- アプリ名はホーム画面で「ジャッカル」(英語の端末では Jackal)
+- アプリ名はホーム画面で「ジャッカル」(韓国語の端末では 자칼、そのほかの言語では Jackal。`android/app/src/main/res/values-<言語>/strings.xml`)
 - 広告は Android と同じルール。起動時に App Tracking Transparency の確認を出す
 - AdMob の iOS 用の ID は `ios/App/App/Info.plist`(アプリ ID)と `ads.js` の `UNITS.ios.production`(広告ユニット)
 - GitHub Actions: `.github/workflows/ios.yml` で push のたびに Xcode でビルドできるかを確認(署名なし)、`.github/workflows/ios-release.yml` で本番広告の設定でビルドして TestFlight にアップロード(ビルド番号は実行回数 + 100)
@@ -118,7 +119,8 @@ Android 版と同じ Capacitor のプロジェクトに `ios/` を足して作�
 | `game.js` | ゲームの進行・選手の動き・入力・2D の表示(HUD・ボタン・ミニマップ) |
 | `scene3d.js` | 3D 描画(スタジアム・選手・楕円球・花火・カメラ) |
 | `sound.js` | 音(Web Audio API で合成) |
-| `i18n.js` | 日本語 / 英語の文言 |
+| `i18n.js` | 表示言語の選択と切り替え |
+| `lang/<言語>.js` | 各言語の文言(15 言語) |
 | `ads.js` | 広告(Android アプリのときだけ動く) |
 | `android/` | Android アプリのプロジェクト(Capacitor) |
 | `ios/` | iOS アプリのプロジェクト(Capacitor) |
