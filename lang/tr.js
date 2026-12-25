@@ -85,10 +85,10 @@
   'share.copied': 'Kopyalandı! Sosyal medyana yapıştır',
   'share.copyFail': 'Kopyalanamadı. Lütfen X ya da LINE düğmesini kullan',
   'share.perfect': ' KUSURSUZ!',
-  'share.text': '🏉Jackal\'da {c}/{t} kez topu çaldım!{p}\nUnvan: {r}  SKOR {s} ({nav})\n{k} tekel, en iyi seri {m}\n#Jackal #Ragbi #ClaudeCode',
+  'share.text': '🏉Jackal\'da {c}/{t} kez topu çaldım!{p}\nUnvan: {r}  SKOR {s} ({nav})\n{k} tekel, en iyi seri {m}\n#Jackal #Ragbi #ClaudeCode #techgym',
   'card.head': 'JACKAL ({nav})',
   'card.jackals': '{c}/{t} top çalma',
   'card.rank': 'Unvan: {r}',
   'card.line1': 'SKOR {s} ・ Tekel {k}/{t} ・ En iyi seri {m}',
-  'card.tags': '#Jackal  #Ragbi  #ClaudeCode',
+  'card.tags': '#Jackal  #Ragbi  #ClaudeCode  #techgym',
 };

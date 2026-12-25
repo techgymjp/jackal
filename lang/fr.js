@@ -85,10 +85,10 @@
   'share.copied': 'Copié ! Colle-le sur tes réseaux',
   'share.copyFail': 'Copie impossible. Utilise X ou LINE',
   'share.perfect': ' PARFAIT !',
-  'share.text': '🏉J\'ai gratté {c}/{t} ballons dans Jackal !{p}\nRang : {r}  SCORE {s} ({nav})\n{k} plaquages, meilleure série {m}\n#Jackal #Rugby #ClaudeCode',
+  'share.text': '🏉J\'ai gratté {c}/{t} ballons dans Jackal !{p}\nRang : {r}  SCORE {s} ({nav})\n{k} plaquages, meilleure série {m}\n#Jackal #Rugby #ClaudeCode #techgym',
   'card.head': 'JACKAL ({nav})',
   'card.jackals': '{c}/{t} grattages',
   'card.rank': 'Rang : {r}',
   'card.line1': 'SCORE {s} ・ Plaquages {k}/{t} ・ Meilleure série {m}',
-  'card.tags': '#Jackal  #Rugby  #ClaudeCode',
+  'card.tags': '#Jackal  #Rugby  #ClaudeCode  #techgym',
 };

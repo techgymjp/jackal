@@ -7,7 +7,7 @@
 techgymjp/center-fly(センターフライ)と同じ作りです。
 
 `index.html` をブラウザで開くだけで遊べます(Web 版はビルド不要)。Android アプリ版と iOS アプリ版もあります(下記)。3D描画に同梱の three.js(`vendor/three.min.js`, MIT License)を使っています。
-GitHub Pages などの静的ホスティングにそのまま置けます。
+Web 版は GitHub Pages で公開しています: https://techgymjp.github.io/jackal/ (`.github/workflows/pages.yml` が既定ブランチへの push で `npm run build` して公開)。
 
 ## 1 プレーの流れ
 
@@ -49,7 +49,7 @@ GitHub Pages などの静的ホスティングにそのまま置けます。
 - ジャッカル: 300 + 速さボーナス(最大 200)+ 連続ボーナス。イレギュラーバウンドを奪うと +150
 - 5 連続ジャッカルごとに花火を追加
 - ベスト記録はブラウザに保存されます。結果画面から X・LINE・コピー・成績画像つきでシェアできます。
-  シェア文には紹介記事 https://techgym.jp/column/claude-code-game-jackal/ が入ります
+  シェア文には Web 版のゲーム https://techgymjp.github.io/jackal/ と #techgym が入ります
 
 ## 音と演出
 

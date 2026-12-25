@@ -85,10 +85,10 @@
   'share.copied': '已複製！貼到社群媒體吧',
   'share.copyFail': '無法複製，請使用 X 或 LINE 按鈕',
   'share.perfect': ' 完美！',
-  'share.text': '🏉我在 Jackal 搶下 {c}/{t} 次球權！{p}\n稱號：{r}  SCORE {s} ({nav})\n擒抱 {k} 次，最高連續 {m}\n#Jackal #橄欖球 #ClaudeCode',
+  'share.text': '🏉我在 Jackal 搶下 {c}/{t} 次球權！{p}\n稱號：{r}  SCORE {s} ({nav})\n擒抱 {k} 次，最高連續 {m}\n#Jackal #橄欖球 #ClaudeCode #techgym',
   'card.head': 'JACKAL ({nav})',
   'card.jackals': '搶球 {c}/{t}',
   'card.rank': '稱號：{r}',
   'card.line1': 'SCORE {s} ・ 擒抱 {k}/{t} ・ 最高連續 {m}',
-  'card.tags': '#Jackal  #橄欖球  #ClaudeCode',
+  'card.tags': '#Jackal  #橄欖球  #ClaudeCode  #techgym',
 };

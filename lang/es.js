@@ -85,10 +85,10 @@
   'share.copied': '¡Copiado! Pégalo en tus redes',
   'share.copyFail': 'No se pudo copiar. Usa el botón de X o LINE',
   'share.perfect': ' ¡PERFECTO!',
-  'share.text': '🏉¡Recuperé {c}/{t} pelotas en Jackal!{p}\nRango: {r}  PUNTOS {s} ({nav})\n{k} tackles, mejor racha {m}\n#Jackal #Rugby #ClaudeCode',
+  'share.text': '🏉¡Recuperé {c}/{t} pelotas en Jackal!{p}\nRango: {r}  PUNTOS {s} ({nav})\n{k} tackles, mejor racha {m}\n#Jackal #Rugby #ClaudeCode #techgym',
   'card.head': 'JACKAL ({nav})',
   'card.jackals': '{c}/{t} jackals',
   'card.rank': 'Rango: {r}',
   'card.line1': 'PUNTOS {s} ・ Tackles {k}/{t} ・ Mejor racha {m}',
-  'card.tags': '#Jackal  #Rugby  #ClaudeCode',
+  'card.tags': '#Jackal  #Rugby  #ClaudeCode  #techgym',
 };

@@ -85,10 +85,10 @@
   'share.copied': 'تم النسخ! الصقه في حسابك على مواقع التواصل',
   'share.copyFail': 'تعذّر النسخ. استخدم زر X أو LINE',
   'share.perfect': ' مثالي!',
-  'share.text': '🏉استعدت الكرة {c}/{t} مرة في Jackal!{p}\nاللقب: {r}  SCORE {s} ({nav})\n{k} تدخّلات، أفضل سلسلة {m}\n#Jackal #رجبي #ClaudeCode',
+  'share.text': '🏉استعدت الكرة {c}/{t} مرة في Jackal!{p}\nاللقب: {r}  SCORE {s} ({nav})\n{k} تدخّلات، أفضل سلسلة {m}\n#Jackal #رجبي #ClaudeCode #techgym',
   'card.head': 'JACKAL ({nav})',
   'card.jackals': 'خطف {c}/{t}',
   'card.rank': 'اللقب: {r}',
   'card.line1': 'SCORE {s} ・ تدخّلات {k}/{t} ・ أفضل سلسلة {m}',
-  'card.tags': '#Jackal  #رجبي  #ClaudeCode',
+  'card.tags': '#Jackal  #رجبي  #ClaudeCode  #techgym',
 };

@@ -85,10 +85,10 @@
   'share.copied': 'คัดลอกแล้ว! วางลงโซเชียลได้เลย',
   'share.copyFail': 'คัดลอกไม่ได้ กรุณาใช้ปุ่ม X หรือ LINE',
   'share.perfect': ' เพอร์เฟกต์!',
-  'share.text': '🏉ฉันแย่งบอลได้ {c}/{t} ครั้งใน Jackal!{p}\nฉายา: {r}  SCORE {s} ({nav})\nแท็กเกิล {k} ครั้ง ติดกันสูงสุด {m}\n#Jackal #รักบี้ #ClaudeCode',
+  'share.text': '🏉ฉันแย่งบอลได้ {c}/{t} ครั้งใน Jackal!{p}\nฉายา: {r}  SCORE {s} ({nav})\nแท็กเกิล {k} ครั้ง ติดกันสูงสุด {m}\n#Jackal #รักบี้ #ClaudeCode #techgym',
   'card.head': 'JACKAL ({nav})',
   'card.jackals': 'แย่งบอล {c}/{t}',
   'card.rank': 'ฉายา: {r}',
   'card.line1': 'SCORE {s} ・ แท็กเกิล {k}/{t} ・ ติดกันสูงสุด {m}',
-  'card.tags': '#Jackal  #รักบี้  #ClaudeCode',
+  'card.tags': '#Jackal  #รักบี้  #ClaudeCode  #techgym',
 };

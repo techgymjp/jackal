@@ -85,10 +85,10 @@
   'share.copied': 'Скопировано! Вставь в соцсети',
   'share.copyFail': 'Не удалось скопировать. Используй X или LINE',
   'share.perfect': ' ИДЕАЛЬНО!',
-  'share.text': '🏉Я отобрал {c}/{t} мячей в Jackal!{p}\nРанг: {r}  SCORE {s} ({nav})\n{k} захватов, лучшая серия {m}\n#Jackal #Регби #ClaudeCode',
+  'share.text': '🏉Я отобрал {c}/{t} мячей в Jackal!{p}\nРанг: {r}  SCORE {s} ({nav})\n{k} захватов, лучшая серия {m}\n#Jackal #Регби #ClaudeCode #techgym',
   'card.head': 'JACKAL ({nav})',
   'card.jackals': '{c}/{t} отборов',
   'card.rank': 'Ранг: {r}',
   'card.line1': 'SCORE {s} ・ Захваты {k}/{t} ・ Лучшая серия {m}',
-  'card.tags': '#Jackal  #Регби  #ClaudeCode',
+  'card.tags': '#Jackal  #Регби  #ClaudeCode  #techgym',
 };

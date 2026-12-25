@@ -85,10 +85,10 @@
   'share.copied': '結果をコピーしました!SNSに貼り付けてください',
   'share.copyFail': 'コピーできませんでした。X・LINEボタンを使ってください',
   'share.perfect': '【パーフェクト!】',
-  'share.text': '🏉ジャッカルで{c}/{t}回ボールを奪った!{p}\n称号:{r} SCORE {s}({nav})\nタックル{k}・最大{m}連続ジャッカル\n#ジャッカル #ラグビー #ClaudeCode',
+  'share.text': '🏉ジャッカルで{c}/{t}回ボールを奪った!{p}\n称号:{r} SCORE {s}({nav})\nタックル{k}・最大{m}連続ジャッカル\n#ジャッカル #ラグビー #ClaudeCode #techgym',
   'card.head': 'ジャッカル({nav})',
   'card.jackals': 'ジャッカル {c}/{t}',
   'card.rank': '称号:{r}',
   'card.line1': 'SCORE {s} ・ タックル{k}/{t} ・ 最大{m}連続',
-  'card.tags': '#ジャッカル  #ラグビー  #ClaudeCode',
+  'card.tags': '#ジャッカル  #ラグビー  #ClaudeCode  #techgym',
 };

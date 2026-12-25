@@ -85,10 +85,10 @@
   'share.copied': 'Đã sao chép! Dán lên mạng xã hội nhé',
   'share.copyFail': 'Không sao chép được. Hãy dùng nút X hoặc LINE',
   'share.perfect': ' HOÀN HẢO!',
-  'share.text': '🏉Tôi đoạt bóng {c}/{t} lần trong Jackal!{p}\nHạng: {r}  SCORE {s} ({nav})\n{k} lần vật ngã, chuỗi dài nhất {m}\n#Jackal #BongBauDuc #ClaudeCode',
+  'share.text': '🏉Tôi đoạt bóng {c}/{t} lần trong Jackal!{p}\nHạng: {r}  SCORE {s} ({nav})\n{k} lần vật ngã, chuỗi dài nhất {m}\n#Jackal #BongBauDuc #ClaudeCode #techgym',
   'card.head': 'JACKAL ({nav})',
   'card.jackals': '{c}/{t} jackal',
   'card.rank': 'Hạng: {r}',
   'card.line1': 'SCORE {s} ・ Vật ngã {k}/{t} ・ Chuỗi dài nhất {m}',
-  'card.tags': '#Jackal  #BongBauDuc  #ClaudeCode',
+  'card.tags': '#Jackal  #BongBauDuc  #ClaudeCode  #techgym',
 };

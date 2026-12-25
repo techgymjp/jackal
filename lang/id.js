@@ -85,10 +85,10 @@
   'share.copied': 'Tersalin! Tempel di media sosialmu',
   'share.copyFail': 'Gagal menyalin. Gunakan tombol X atau LINE',
   'share.perfect': ' SEMPURNA!',
-  'share.text': '🏉Aku merebut {c}/{t} turnover di Jackal!{p}\nPeringkat: {r}  SCORE {s} ({nav})\n{k} tekel, beruntun terbaik {m}\n#Jackal #Rugbi #ClaudeCode',
+  'share.text': '🏉Aku merebut {c}/{t} turnover di Jackal!{p}\nPeringkat: {r}  SCORE {s} ({nav})\n{k} tekel, beruntun terbaik {m}\n#Jackal #Rugbi #ClaudeCode #techgym',
   'card.head': 'JACKAL ({nav})',
   'card.jackals': '{c}/{t} jackal',
   'card.rank': 'Peringkat: {r}',
   'card.line1': 'SCORE {s} ・ Tekel {k}/{t} ・ Beruntun terbaik {m}',
-  'card.tags': '#Jackal  #Rugbi  #ClaudeCode',
+  'card.tags': '#Jackal  #Rugbi  #ClaudeCode  #techgym',
 };

@@ -1,0 +1,55 @@
+# Web 版を GitHub Pages で公開する(https://techgymjp.github.io/jackal/)
+# 既定ブランチに push すると npm run build で www/ を作り、そのまま公開する
+# 初回だけ、リポジトリの Settings → Pages → Source を「GitHub Actions」にしておく必要がある
+name: Web (GitHub Pages)
+
+on:
+  push:
+    branches:
+      - claude/exciting-cori-ozxeht
+    paths:
+      - 'index.html'
+      - '*.js'
+      - '*.css'
+      - 'manifest.json'
+      - 'vendor/**'
+      - 'lang/**'
+      - 'scripts/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Web 版をビルド
+        run: npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: www
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

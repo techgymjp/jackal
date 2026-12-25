@@ -85,10 +85,10 @@
   'share.copied': '복사 완료! SNS에 붙여 넣으세요',
   'share.copyFail': '복사하지 못했습니다. X 또는 LINE 버튼을 이용하세요',
   'share.perfect': ' 퍼펙트!',
-  'share.text': '🏉자칼에서 턴오버 {c}/{t} 성공!{p}\n등급: {r}  SCORE {s} ({nav})\n태클 {k}회, 최다 연속 {m}\n#자칼 #럭비 #ClaudeCode',
+  'share.text': '🏉자칼에서 턴오버 {c}/{t} 성공!{p}\n등급: {r}  SCORE {s} ({nav})\n태클 {k}회, 최다 연속 {m}\n#자칼 #럭비 #ClaudeCode #techgym',
   'card.head': '자칼 ({nav})',
   'card.jackals': '자칼 {c}/{t}',
   'card.rank': '등급: {r}',
   'card.line1': 'SCORE {s} ・ 태클 {k}/{t} ・ 최다 연속 {m}',
-  'card.tags': '#자칼  #럭비  #ClaudeCode',
+  'card.tags': '#자칼  #럭비  #ClaudeCode  #techgym',
 };
