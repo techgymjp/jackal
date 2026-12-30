@@ -15,6 +15,7 @@ fs.mkdirSync(out);
 for (const item of [
   'index.html', 'style.css', 'manifest.json',
   'game.js', 'scene3d.js', 'sound.js', 'ads.js', 'i18n.js', 'lang', 'vendor',
+  'ogp.jpg', // Web 版の SNS シェア用画像(アプリ用のビルドでは下で消す)
 ]) {
   const src = path.join(root, item);
   if (fs.existsSync(src)) fs.cpSync(src, path.join(out, item), { recursive: true });
@@ -30,6 +31,7 @@ if (APP) {
   // 取り除き忘れがあればビルドを止める
   const banned = [/play\.google\.com/i, /Google Play/i, /apps\.apple\.com/i, /storeLink/, /web-only/];
   const problems = [];
+  fs.rmSync(path.join(out, 'ogp.jpg'), { force: true });
   const files = fs.readdirSync(out).concat(fs.readdirSync(path.join(out, 'lang')).map((f) => path.join('lang', f)));
   for (const name of files) {
     const file = path.join(out, name), re = strip[path.extname(name)];
