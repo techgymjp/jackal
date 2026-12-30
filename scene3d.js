@@ -179,7 +179,10 @@ window.Scene3D = (() => {
   function buildStadium() {
     // 広告看板(グラウンドの周り)
     const boards = roundRect(HX + 4, DEAD + 4, 3);
-    strip(boards, { steps: 1, at: (u) => [0, u * 0.9] }, 16, new THREE.MeshBasicMaterial({ map: boardTexture(), side: THREE.DoubleSide }));
+    // 輪は上から見て左回りに作るので、グラウンド側から見ると絵の左右が逆になる。テクスチャを左右反転して字を正しい向きにする
+    const boardTex = boardTexture();
+    boardTex.repeat.x = -1;
+    strip(boards, { steps: 1, at: (u) => [0, u * 0.9] }, 16, new THREE.MeshBasicMaterial({ map: boardTex, side: THREE.DoubleSide }));
 
     // 観客席(すり鉢状)
     const ring = roundRect(HX + 8, DEAD + 8, 12);
